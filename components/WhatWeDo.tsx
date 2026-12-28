@@ -54,11 +54,13 @@ export default function WhatWeDo() {
           x: (i) => mid.offsetLeft - cards[i].offsetLeft,
           y: (i) => mid.offsetTop - cards[i].offsetTop + i * 10,
           rotation: (i) => PILE_ROTATION[i],
-          duration: 0.9,
-          ease: "back.out(1.3)",
-          stagger: 0.12,
-          delay: 0.35,
-          scrollTrigger: { trigger: root.current, start: ENTER, once: true },
+          duration: 1.2,
+          ease: "back.out(1.2)",
+          stagger: 0.18,
+          delay: 0.15,
+          // Trigger on the card list itself (it sits ~400px below the section top), so the deal
+          // happens when the cards are actually 40% into view, not while they're still off-screen.
+          scrollTrigger: { trigger: cards[0].parentElement, start: ENTER, once: true },
         });
       });
     },
