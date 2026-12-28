@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* AD Zing palette (Figma L3.2) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: #f5f3ee;
+  --color-ink: #0b0f1a;
+  --color-navy: #14243a;
+  --color-brand: #184ca0;
+  --color-brand-hover: #1559a6;
+  --color-ice: #eaf3fc;
+  --color-line: #dce7f3;
+  --color-zing: #e85b24;
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* SplitText line masks: the tight headline leading would clip descenders (g, y),
+   so grow each mask downward and cancel it with a negative margin (no layout shift). */
+.reveal-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
