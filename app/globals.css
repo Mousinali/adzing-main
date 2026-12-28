@@ -13,6 +13,11 @@
   --font-sans: var(--font-geist-sans);
 }
 
+/* Keep the scrollbar's space while the preloader locks scrolling, so the pinned hero isn't measured too wide. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);
