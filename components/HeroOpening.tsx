@@ -89,13 +89,14 @@ export default function HeroOpening() {
       });
       Promise.all([ready, new Promise((r) => setTimeout(r, MIN_SHOW_MS))]).then(exit);
 
+      const reveal = h.querySelectorAll("[data-reveal]"); // explicit: SplitText ignores the useGSAP scope
       const mm = gsap.matchMedia();
 
       // Reduced motion: no slide-ins or scroll expansion; the card plays in place.
       mm.add("(prefers-reduced-motion: reduce)", () => {
         const setCard = () => gsap.set(f, { clipPath: cardInset(h, c) });
         setCard();
-        gsap.set("[data-reveal]", { visibility: "visible" });
+        gsap.set(reveal, { visibility: "visible" });
         ready.then(play);
         window.addEventListener("resize", setCard);
         return () => window.removeEventListener("resize", setCard);
@@ -105,13 +106,13 @@ export default function HeroOpening() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         // Each line rises inside an overflow-hidden mask. autoSplit re-splits after fonts load and on
         // resize; the tween waits (paused) until the preloader has gone.
-        SplitText.create("[data-reveal]", {
+        SplitText.create(reveal, {
           type: "lines",
           mask: "lines",
           linesClass: "reveal-line", // masks get "reveal-line-mask" (see globals.css)
           autoSplit: true,
           onSplit: (self) => {
-            gsap.set("[data-reveal]", { visibility: "visible" });
+            gsap.set(reveal, { visibility: "visible" });
             lineTween = gsap.from(self.lines, { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.09, paused: !revealed });
             return lineTween;
           },

@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geist.variable} antialiased`}>
-      <body className="font-sans">{children}</body>
+      {/* Extensions (e.g. ColorZilla) add attributes to <body> before React hydrates */}
+      <body className="font-sans" suppressHydrationWarning>{children}</body>
     </html>
   );
 }
