@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { softFade, ctaIn } from "@/lib/motion";
+import CtaLink from "./CtaLink";
 import Logo from "@/components/Logo";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
@@ -56,9 +58,11 @@ export default function Features() {
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(reveal, { visibility: "visible" });
+        softFade(el);
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        ctaIn(el);
         const trigger = { trigger: el, start: ENTER, once: true };
         gsap.from("[data-eyebrow]", { autoAlpha: 0, y: 16, duration: 0.7, ease: "power3.out", scrollTrigger: trigger });
         SplitText.create(reveal, {
@@ -104,7 +108,8 @@ export default function Features() {
 
   return (
     <section ref={root} id="features" className="relative overflow-hidden bg-paper px-[clamp(20px,4.17vw,72px)] pt-[clamp(24px,2.5vw,40px)] pb-[clamp(72px,7vw,120px)]">
-      <header>
+      <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
         <p data-eyebrow className="text-sm font-medium uppercase tracking-[0.06em] text-ink/55">
           (03)&nbsp;&nbsp;Why ADS Zing
         </p>
@@ -115,6 +120,8 @@ export default function Features() {
           Everything your brand needs, <br className="max-lg:hidden" />
           under <span className="text-brand">one roof.</span>
         </h2>
+        </div>
+        <CtaLink href="#process" variant="outline" className="self-start lg:self-auto">See how we work</CtaLink>
       </header>
 
       <div className="mt-[clamp(40px,4.2vw,72px)] grid gap-4 lg:grid-cols-3">

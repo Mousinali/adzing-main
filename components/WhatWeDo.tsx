@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { softFade, ctaIn } from "@/lib/motion";
+import CtaLink from "./CtaLink";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -27,9 +29,11 @@ export default function WhatWeDo() {
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(reveal, { visibility: "visible" });
+        softFade(root.current!);
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        ctaIn(root.current!);
         const trigger = { trigger: root.current, start: ENTER, once: true };
 
         // Header: same masked line reveal as the hero
@@ -85,12 +89,15 @@ export default function WhatWeDo() {
             Creative marketing that gets brands known at first <span className="text-brand">sight.</span>
           </h2>
         </div>
-        <p
-          data-reveal
-          className="invisible max-w-[34ch] text-base leading-snug text-ink/70 sm:text-lg lg:mt-[calc(1.25rem+1.4em)] lg:max-w-[28ch] xl:text-xl"
-        >
-          A creative studio building brands, films and campaigns that people notice — and remember.
-        </p>
+        <div className="lg:mt-[calc(1.25rem+1.4em)]">
+          <p
+            data-reveal
+            className="invisible max-w-[34ch] text-base leading-snug text-ink/70 sm:text-lg lg:max-w-[28ch] xl:text-xl"
+          >
+            A creative studio building brands, films and campaigns that people notice — and remember.
+          </p>
+          <CtaLink href="#contact" className="mt-6">Start a project</CtaLink>
+        </div>
       </header>
 
       <ol className="mt-[clamp(48px,6vw,112px)] grid gap-4 lg:grid-cols-3 lg:gap-0">

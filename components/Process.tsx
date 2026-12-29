@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { softFade, ctaIn } from "@/lib/motion";
+import CtaLink from "./CtaLink";
 import Image from "next/image";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
@@ -38,9 +40,11 @@ export default function Process() {
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(reveal, { visibility: "visible" });
+        softFade(el);
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        ctaIn(el);
         const head = { trigger: el, start: ENTER, once: true };
         gsap.from("[data-bg]", { autoAlpha: 0, scale: 1.06, duration: 2, ease: "power2.out", scrollTrigger: head });
         gsap.from("[data-eyebrow]", { autoAlpha: 0, y: 16, duration: 0.7, ease: "power3.out", scrollTrigger: head });
@@ -198,6 +202,9 @@ export default function Process() {
           <p className="text-[11px] font-medium uppercase leading-[1.6] tracking-[0.06em] text-ink/60">Audit — Strategy — Create —<br />Launch — Optimise — Scale</p>
           <p className="mt-1 text-lg font-medium tracking-[-0.02em] text-zing">Work flow</p>
         </div>
+      </div>
+      <div className="mt-[clamp(40px,4vw,64px)] flex justify-center">
+        <CtaLink href="#contact">Start with a discovery call</CtaLink>
       </div>
     </section>
   );

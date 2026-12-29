@@ -18,6 +18,11 @@ html {
   scrollbar-gutter: stable;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);

@@ -15,7 +15,7 @@ const RADIUS = 28;
 const FULL = "inset(0px 0px 0px 0px round 0px)";
 const BUFFER_TARGET = 4; // seconds of film buffered = 100% on the loader
 const MIN_SHOW_MS = 900; // keep the loader up long enough to read as intentional
-const MAX_WAIT_MS = 8000;
+const MAX_WAIT_MS = 4000;
 
 // Card's rect inside the hero, as a clip-path inset. Clipping one full-screen layer
 // (instead of resizing a box) keeps the opening on the compositor: no layout per frame.
@@ -63,6 +63,7 @@ export default function HeroOpening() {
         const finish = () => { if (!done) { done = true; resolve(); } };
         v.addEventListener("progress", onProgress);
         v.addEventListener("canplaythrough", finish, { once: true });
+        v.addEventListener("canplay", () => setTimeout(finish, 600), { once: true }); // iOS often stops at canplay
         if (v.readyState >= 4) finish();
         setTimeout(finish, MAX_WAIT_MS); // slow network: don't hold the page hostage
       });
@@ -174,7 +175,7 @@ export default function HeroOpening() {
       {/* Full-screen film, clipped down to the card until the user scrolls */}
       <div ref={film} className="absolute inset-0 -z-10 [clip-path:inset(100%)]" aria-hidden>
         {/* Still frame (served as AVIF/WebP at the right width) shows until the film is playing */}
-        <Image src="/media/film-poster.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <Image src="/media/film-poster.jpg" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover" />
         <video
           ref={video}
           className="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500"
@@ -200,12 +201,14 @@ export default function HeroOpening() {
         <nav className="flex items-center gap-2 sm:gap-2.5">
           <a
             href="#contact"
+            data-magnetic
             className="whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-sm font-medium leading-5 text-white transition-colors hover:bg-brand-hover sm:px-[22px] sm:py-3 sm:text-[15px]"
           >
-            Start a project →
+            <span data-magnetic-label className="inline-block">Start a project →</span>
           </a>
           <button
             type="button"
+            data-magnetic
             className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-line bg-ice px-4 py-2.5 text-sm font-medium leading-5 text-navy sm:px-[22px] sm:py-3 sm:text-[15px]"
           >
             Menu
